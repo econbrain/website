@@ -1,0 +1,280 @@
+/* ═══════════════════════════════════════════════════════════════
+   SITE FOOTER — shared across all pages
+   Light background, dotted world map, oversized EconBrain wordmark
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Default: footer lives in the normal document flow ──────────
+   Drop-in on any page with just this stylesheet + the footer markup.
+   No JS and no wrapper element are required. */
+.site-footer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #d5d5d5;
+  color: #0a0a0a;
+  overflow: hidden;
+}
+
+/* ─── Scroll-reveal enhancement (opt-in) ─────────────────────────
+   When a page wraps its content in .page-shell, the footer becomes a
+   fixed backdrop that the page content scrolls up and over, revealing
+   it from behind. The .page-shell must reserve bottom space equal to
+   the footer height (handled by the footer-reveal script). */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  background: var(--black, #0a0a0a);
+}
+
+html:not(.no-js) body:has(.page-shell) .site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  z-index: 0;
+}
+
+/* Reserve a full viewport of scroll space below the content so the fixed
+   footer is revealed at full height. The reveal script overrides this with
+   the footer's exact pixel height; this is the CSS-only baseline/fallback. */
+html:not(.no-js) body:has(.page-shell) .page-shell {
+  margin-bottom: 100vh;
+  margin-bottom: 100dvh;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Top area: 3-column navigation + contact ─────────────────── */
+.footer__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.4fr;
+  gap: 3rem;
+  align-items: start;
+  width: 100%;
+  padding: 1.25rem 5vw 0;
+}
+
+/* ─── Left column: social + contact ───────────────────────────── */
+.footer__left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(10, 10, 10, 0.25);
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.footer__social a:hover {
+  background: #0a0a0a;
+  color: #d5d5d5;
+  border-color: #0a0a0a;
+}
+
+.footer__social svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.footer__contact {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #2a2a2a;
+}
+
+.footer__contact a:hover {
+  color: #0a0a0a;
+  text-decoration: underline;
+}
+
+/* ─── Center column: main navigation ──────────────────────────── */
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.9rem;
+}
+
+/* ─── Right area: two service columns ─────────────────────────── */
+.footer__services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.footer__services-label {
+  display: none;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  width: fit-content;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer__services-label:hover {
+  color: #000;
+  transform: translateX(4px);
+}
+
+.footer__col {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.9rem;
+}
+
+.footer__nav a,
+.footer__col a {
+  font-size: 1rem;
+  color: #1a1a1a;
+  width: fit-content;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer__nav a:hover,
+.footer__col a:hover {
+  color: #000;
+  transform: translateX(4px);
+}
+
+/* ─── Divider ─────────────────────────────────────────────────── */
+.footer__divider {
+  margin-top: 1.25rem;
+  height: 1px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(10, 10, 10, 0.35);
+}
+
+/* ─── Bottom branding: dotted globe + wordmark ────────────────── */
+.footer__brand {
+  position: relative;
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 0.75rem;
+  margin-top: 0;
+  overflow: hidden;
+}
+
+.footer__map {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  background: url("../../imgs/svgmap.svg") no-repeat center bottom;
+  background-size: 110% auto;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.footer__wordmark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0 auto;
+  padding: 0 2vw;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: "Bower-Bold", sans-serif;
+  font-size: clamp(4.5rem, 21vw, 22rem);
+  font-weight: normal;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  color: #0a0a0a;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 2rem;
+  }
+
+  .footer__left {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer__top {
+    padding-top: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+
+  .footer__nav-services {
+    display: none;
+  }
+
+  .footer__services {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+  }
+
+  .footer__services-label {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  .footer__brand {
+    padding-top: 20px;
+    padding-bottom: 0.75rem;
+  }
+
+  .footer__map {
+    top: 0;
+    background-size: 180% auto;
+    background-position: center bottom;
+    opacity: 0.6;
+  }
+
+  .footer__wordmark {
+    font-size: 18.5vw;
+    letter-spacing: -0.04em;
+    padding: 0 3vw;
+    line-height: 0.8;
+  }
+}
